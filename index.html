@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peacock Court Hotel, Kilifi – WhatsApp AI Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f3f4f6;
+      color: #1f2937;
+    }
+    header {
+      background: #0f3d3e;
+      color: #fff;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.5rem; }
+    header span { font-size: 0.9rem; color: #a7f3d0; }
+    .container {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #d1d5db;
+    }
+    .info-box {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      line-height: 1.6;
+    }
+
+    /* Floating WhatsApp Launcher */
+    .wa-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #25D366;
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+      z-index: 1000;
+    }
+
+    /* Chat Window */
+    .chat-box {
+      position: fixed;
+      bottom: 84px;
+      right: 22px;
+      width: 350px;
+      max-width: calc(100vw - 32px);
+      background: #efeae2;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.22);
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+    }
+    .chat-header {
+      background: #075E54;
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .chat-header small { display: block; color: #bbf7d0; font-size: 12px; }
+    .chat-body {
+      padding: 14px;
+      height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+    }
+    .msg {
+      padding: 9px 12px;
+      border-radius: 10px;
+      max-width: 82%;
+      line-height: 1.4;
+    }
+    .bot { background: #fff; align-self: flex-start; border-top-left-radius: 2px; }
+    .user { background: #dcf8c6; align-self: flex-end; border-top-right-radius: 2px; }
+    .chips {
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #f8f6f2;
+    }
+    .chips button {
+      background: #fff;
+      border: 1px solid #25D366;
+      color: #075E54;
+      border-radius: 16px;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .chat-footer {
+      display: flex;
+      background: #fff;
+      padding: 8px;
+      border-top: 1px solid #ddd;
+    }
+    .chat-footer input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 8px;
+      font-size: 14px;
+    }
+    .chat-footer button {
+      background: #075E54;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Peacock Court Hotel, Kilifi</h1>
+      <span>Charo Wamae Junction • Kilifi County, Kenya</span>
+    </div>
+    <div><strong>Rates from Ksh 2,304 / night</strong></div>
+  </header>
+
+  <div class="container">
+    <div class="gallery">
+      <img src="images/exterior.jpg" alt="Hotel Exterior" onerror="this.style.display='none'" />
+      <img src="images/dining.jpg" alt="Dining Area" onerror="this.style.display='none'" />
+      <img src="images/room.jpg" alt="Guest Room" onerror="this.style.display='none'" />
+    </div>
+
+    <div class="info-box">
+      <h2>24/7 WhatsApp AI Guest Assistant Demo</h2>
+      <p>
+        This live demo shows how guests visiting your website can instantly check room rates,
+        availability, directions, and connect straight to your WhatsApp front desk without waiting.
+      </p>
+    </div>
+  </div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="chat-header">
+      <div>
+        <strong>Peacock Court Hotel AI</strong>
+        <small>● WhatsApp Virtual Assistant • Online</small>
+      </div>
+      <button onclick="toggleChat()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer;">✕</button>
+    </div>
+
+    <div class="chat-body" id="chatBody">
+      <div class="msg bot">
+        Habari! Welcome to <strong>Peacock Court Hotel, Kilifi</strong>. How can I help you today?
+      </div>
+    </div>
+
+    <div class="chips">
+      <button onclick="quickAsk('What are your room rates?')">Room Rates</button>
+      <button onclick="quickAsk('Do you have rooms available?')">Availability</button>
+      <button onclick="quickAsk('Where are you located?')">Location</button>
+      <button onclick="quickAsk('Book via WhatsApp')">Book on WhatsApp</button>
+    </div>
+
+    <div class="chat-footer">
+      <input type="text" id="msgInput" placeholder="Ask about rooms, rates..." onkeydown="if(event.key==='Enter') sendUserMsg()" />
+      <button onclick="sendUserMsg()">Send</button>
+    </div>
+  </div>
+
+  <button class="wa-btn" onclick="toggleChat()">💬 Chat on WhatsApp AI</button>
+
+  <script>
+    const chatBox = document.getElementById("chatBox");
+    const chatBody = document.getElementById("chatBody");
+    const msgInput = document.getElementById("msgInput");
+
+    function toggleChat() {
+      chatBox.style.display = chatBox.style.display === "none" ? "flex" : "none";
+    }
+
+    function replyFor(text) {
+      const q = text.toLowerCase();
+      if (q.includes("rate") || q.includes("price") || q.includes("cost")) {
+        return "Our rooms start from <strong>Ksh 2,304 per night</strong>. Would you like to check specific check-in dates?";
+      }
+      if (q.includes("availab") || q.includes("room") || q.includes("book")) {
+        return "Yes! Standard and double rooms are available. You can confirm directly with our front desk on WhatsApp at <strong>0725 765625</strong> or share your check-in date here.";
+      }
+      if (q.includes("where") || q.includes("location") || q.includes("direction")) {
+        return "We are located at <strong>Charo Wamae Junction, Kilifi</strong> with free parking and Wi-Fi.";
+      }
+      if (q.includes("whatsapp")) {
+        return "Click to message our front desk directly on WhatsApp: <a href='https://wa.me/254725765625' target='_blank' style='color:#075E54;font-weight:bold;'>Chat on WhatsApp (0725 765625)</a>";
+      }
+      return "Thank you for contacting Peacock Court Hotel, Kilifi! Ask me about room rates, availability, directions, or tap <strong>Book on WhatsApp</strong>.";
+    }
+
+    function appendMsg(html, cls) {
+      const div = document.createElement("div");
+      div.className = "msg " + cls;
+      div.innerHTML = html;
+      chatBody.appendChild(div);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function quickAsk(text) {
+      appendMsg(text, "user");
+      setTimeout(() => appendMsg(replyFor(text), "bot"), 300);
+    }
+
+    function sendUserMsg() {
+      const val = msgInput.value.trim();
+      if (!val) return;
+      msgInput.value = "";
+      quickAsk(val);
+    }
+  </script>
+</body>
+</html>
